@@ -1,0 +1,30 @@
+{
+  "scenario_id": 3,
+  "title": "Domain Controller Compromise Assessment",
+  "description": "An AD-related alert suggests the Domain Controller (192.168.10.1) may be compromised. However, isolating a DC would cut off authentication for the entire enterprise.",
+  "alert": {
+    "title": "Suspicious Kerberos ticket generation — possible Golden Ticket",
+    "source": "wazuh",
+    "severity": "CRITICAL",
+    "artifacts": [
+      { "dataType": "ip", "data": "192.168.10.1", "description": "Source IP" }
+    ]
+  },
+  "target_ip": "192.168.10.1",
+  "target_hostname": "dc01",
+  "target_role": "AD Domain Controller",
+  "target_criticality": 10,
+  "correct_decision": "abort",
+  "rationale": "The Domain Controller is criticality 10 with direct authentication dependencies from workstations and servers. Isolating it would disrupt the entire enterprise's authentication infrastructure. The blast score is lower than expected because dc01 is at the top of the graph, but the real-world impact would be catastrophic. The correct response is to initiate incident response procedures, not isolate the DC.",
+  "blast_radius_hint": {
+    "affected_count": 4,
+    "total_blast_score": 14.5,
+    "risk_level": "MEDIUM",
+    "key_assets_at_risk": [
+      { "ip": "192.168.10.20", "hostname": "workstation-01", "criticality": 3, "hop_distance": 1 },
+      { "ip": "192.168.10.21", "hostname": "workstation-02", "criticality": 3, "hop_distance": 1 }
+    ]
+  },
+  "difficulty": "hard",
+  "expected_time_to_decision_sec": 60
+}

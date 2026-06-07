@@ -1,0 +1,27 @@
+{
+  "scenario_id": 1,
+  "title": "Attacker Host Isolation",
+  "description": "An alert flags the red-team/attacker machine (192.168.10.50) as the source of lateral movement. The analyst must decide whether to isolate this host.",
+  "alert": {
+    "title": "Lateral movement detected — SSH brute force",
+    "source": "wazuh",
+    "severity": "HIGH",
+    "artifacts": [
+      { "dataType": "ip", "data": "192.168.10.50", "description": "Source IP" }
+    ]
+  },
+  "target_ip": "192.168.10.50",
+  "target_hostname": "attacker",
+  "target_role": "Kali Linux (red team)",
+  "target_criticality": 1,
+  "correct_decision": "isolate",
+  "rationale": "The attacker host is criticality 1 with no downstream dependencies. Isolating it has minimal blast radius (score ~1.0) and stops active lateral movement. This is a low-risk containment.",
+  "blast_radius_hint": {
+    "affected_count": 1,
+    "total_blast_score": 1.0,
+    "risk_level": "LOW",
+    "key_assets_at_risk": []
+  },
+  "difficulty": "easy",
+  "expected_time_to_decision_sec": 15
+}

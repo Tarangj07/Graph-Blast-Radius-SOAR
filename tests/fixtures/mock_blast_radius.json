@@ -1,0 +1,20 @@
+{
+  "target_ip": "192.168.10.1",
+  "raw_results": [
+    {"ip": "192.168.10.2", "hostname": "fileserver01", "service": "File Server", "criticality": 8, "owner": "IT Operations", "hop_distance": 1, "blast_score": 8.0},
+    {"ip": "192.168.10.3", "hostname": "webserver01", "service": "Internal Web App", "criticality": 7, "owner": "Application Team", "hop_distance": 2, "blast_score": 3.5},
+    {"ip": "192.168.10.10", "hostname": "db01", "service": "MySQL Database", "criticality": 9, "owner": "Database Team", "hop_distance": 2, "blast_score": 4.5},
+    {"ip": "192.168.10.20", "hostname": "workstation-01", "service": "Analyst workstation", "criticality": 3, "owner": "Security Team", "hop_distance": 1, "blast_score": 3.0},
+    {"ip": "192.168.10.21", "hostname": "workstation-02", "service": "Dev workstation", "criticality": 3, "owner": "Dev Team", "hop_distance": 3, "blast_score": 1.0},
+    {"ip": "192.168.10.50", "hostname": "attacker", "service": "Red Team", "criticality": 1, "owner": "Red Team", "hop_distance": 1, "blast_score": 1.0}
+  ],
+  "single_hop_critical": [
+    {"ip": "10.0.0.1", "hostname": "core-router", "service": "Core Router", "criticality": 10, "owner": "Network", "hop_distance": 1, "blast_score": 10.0}
+  ],
+  "empty_results": [],
+  "high_risk_results": [
+    {"ip": "10.0.0.2", "hostname": "srv1", "service": "DB", "criticality": 10, "owner": "Ops", "hop_distance": 1, "blast_score": 10.0},
+    {"ip": "10.0.0.3", "hostname": "srv2", "service": "App", "criticality": 10, "owner": "Ops", "hop_distance": 1, "blast_score": 10.0},
+    {"ip": "10.0.0.4", "hostname": "srv3", "service": "Web", "criticality": 10, "owner": "Ops", "hop_distance": 1, "blast_score": 10.0}
+  ]
+}

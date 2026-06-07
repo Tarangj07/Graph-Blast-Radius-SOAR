@@ -1,0 +1,29 @@
+{
+  "scenario_id": 4,
+  "title": "File Server Quarantine Decision",
+  "description": "A file server (192.168.10.2) is flagged for hosting a suspected malware payload. The file server authenticates through the DC and is connected to analyst workstations.",
+  "alert": {
+    "title": "Malware payload detected on shared drive",
+    "source": "wazuh",
+    "severity": "HIGH",
+    "artifacts": [
+      { "dataType": "ip", "data": "192.168.10.2", "description": "File server IP" }
+    ]
+  },
+  "target_ip": "192.168.10.2",
+  "target_hostname": "fileserver01",
+  "target_role": "File Server",
+  "target_criticality": 8,
+  "correct_decision": "isolate",
+  "rationale": "The file server is criticality 8 and has inbound connections from workstations. Quarantining it stops malware propagation. While the DC (crit 10) is 1 hop away, the blast radius is moderate since the file server is not upstream of the DC. This is a judgment call where blast radius context helps the analyst weigh the trade-off.",
+  "blast_radius_hint": {
+    "affected_count": 5,
+    "total_blast_score": 12.0,
+    "risk_level": "LOW",
+    "key_assets_at_risk": [
+      { "ip": "192.168.10.20", "hostname": "workstation-01", "criticality": 3, "hop_distance": 2 }
+    ]
+  },
+  "difficulty": "medium",
+  "expected_time_to_decision_sec": 30
+}

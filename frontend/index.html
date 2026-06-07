@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blast Radius Predictor — SOAR Decision Support</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- D3.js v7 -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-left">
+      <h1>Blast<span>Radius</span> Predictor</h1>
+      <span id="risk-badge" class="badge" style="display:none;"></span>
+    </div>
+    <form id="query-form" style="display:flex;gap:8px;align-items:center;">
+      <input id="input-ip" type="text" placeholder="Target IP (e.g. 192.168.10.1)"
+             style="padding:6px 10px;border:1px solid var(--border);border-radius:4px;
+                    background:var(--bg-tertiary);color:var(--text-primary);
+                    font-size:13px;width:220px;font-family:ui-monospace,monospace;" />
+      <select id="input-hops"
+              style="padding:6px 10px;border:1px solid var(--border);border-radius:4px;
+                     background:var(--bg-tertiary);color:var(--text-primary);font-size:13px;">
+        <option value="1">1 hop</option>
+        <option value="2">2 hops</option>
+        <option value="3" selected>3 hops</option>
+        <option value="4">4 hops</option>
+      </select>
+      <button type="submit"
+              style="padding:6px 14px;border:1px solid var(--border);border-radius:4px;
+                     background:var(--accent-blue);color:#fff;font-size:13px;
+                     font-weight:600;cursor:pointer;">
+        Analyze
+      </button>
+    </form>
+  </header>
+
+  <!-- ── Summary bar ───────────────────────────────────────── -->
+  <div class="summary-bar">
+    <div class="summary-item">
+      <span class="summary-label">Target:</span>
+      <span id="target-ip" class="summary-value">—</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Affected assets:</span>
+      <span id="affected-count" class="summary-value">—</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Total blast score:</span>
+      <span id="total-score" class="summary-value">—</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Approval required:</span>
+      <span id="requires-approval" class="summary-value">—</span>
+    </div>
+  </div>
+
+  <!-- ── Main area ─────────────────────────────────────────── -->
+  <div class="main">
+
+    <!-- Graph canvas -->
+    <div class="graph-container">
+      <svg id="graph-svg"></svg>
+
+      <!-- Tooltip -->
+      <div id="tooltip" class="tooltip" style="display:none;"></div>
+
+      <!-- Loading overlay -->
+      <div id="loading-overlay" class="loading-overlay" style="display:none;">
+        Computing blast radius…
+      </div>
+
+      <!-- Error message -->
+      <div id="error-message" class="empty-state" style="display:none;"></div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="empty-state">
+        <span style="font-size:28px;">🎯</span>
+        <span>Enter a target IP above to compute blast radius</span>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <div class="legend-title">Criticality</div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:#f85149;"></div>
+          <span>9–10 (Critical)</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:#f0883e;"></div>
+          <span>7–8 (High)</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:#d29922;"></div>
+          <span>5–6 (Medium)</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:#3fb950;"></div>
+          <span>1–4 (Low)</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:#f85149;border:2px solid #fff;"></div>
+          <span>Target</span>
+        </div>
+        <div class="legend-title" style="margin-top:10px;">Relationships</div>
+        <div class="legend-item">
+          <div class="legend-line" style="background:#58a6ff;"></div>
+          <span>CONNECTS_TO</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-line" style="background:#bc8cff;"></div>
+          <span>AUTHENTICATES_THROUGH</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-line" style="background:#3fb950;"></div>
+          <span>DEPENDS_ON</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-line" style="background:#f0883e;"></div>
+          <span>TRUSTS</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-line" style="background:#8b949e;"></div>
+          <span>MEMBER_OF</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Sidebar ─────────────────────────────────────────── -->
+    <aside class="sidebar">
+      <h2>Affected Assets</h2>
+      <ul id="asset-list" class="asset-list">
+        <li style="color:var(--text-secondary);font-size:13px;padding:20px 0;text-align:center;">
+          No data yet — run a query above
+        </li>
+      </ul>
+
+      <!-- Detail panel -->
+      <div id="detail-panel" class="detail-panel" style="display:none;"></div>
+
+      <!-- Action buttons -->
+      <div class="actions">
+        <button id="btn-approve" class="btn btn-approve" disabled>✓ Approve</button>
+        <button id="btn-abort" class="btn btn-abort">✗ Abort</button>
+      </div>
+
+      <input id="case-id" type="hidden" value="~0" />
+      <input id="analyst" type="hidden" value="analyst" />
+    </aside>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="api.js"></script>
+  <script src="graph.js"></script>
+</body>
+</html>

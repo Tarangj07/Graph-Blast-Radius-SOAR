@@ -1,0 +1,58 @@
+[
+  {
+    "ip": "192.168.10.1",
+    "hostname": "dc01",
+    "service": "AD Domain Controller",
+    "criticality": 10,
+    "owner": "IT Infrastructure",
+    "asset_type": "server"
+  },
+  {
+    "ip": "192.168.10.2",
+    "hostname": "fileserver01",
+    "service": "File Server",
+    "criticality": 8,
+    "owner": "IT Operations",
+    "asset_type": "server"
+  },
+  {
+    "ip": "192.168.10.3",
+    "hostname": "webserver01",
+    "service": "Internal Web App",
+    "criticality": 7,
+    "owner": "Application Team",
+    "asset_type": "server"
+  },
+  {
+    "ip": "192.168.10.10",
+    "hostname": "db01",
+    "service": "MySQL Database",
+    "criticality": 9,
+    "owner": "Database Team",
+    "asset_type": "server"
+  },
+  {
+    "ip": "192.168.10.20",
+    "hostname": "workstation-01",
+    "service": "Analyst workstation",
+    "criticality": 3,
+    "owner": "Security Team",
+    "asset_type": "workstation"
+  },
+  {
+    "ip": "192.168.10.21",
+    "hostname": "workstation-02",
+    "service": "Dev workstation",
+    "criticality": 3,
+    "owner": "Dev Team",
+    "asset_type": "workstation"
+  },
+  {
+    "ip": "192.168.10.50",
+    "hostname": "attacker",
+    "service": "Red Team",
+    "criticality": 1,
+    "owner": "Red Team",
+    "asset_type": "workstation"
+  }
+]

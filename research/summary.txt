@@ -1,0 +1,51 @@
+═══════════════════════════════════════════
+  Blast Radius Predictor — Experiment Results Summary
+  Total records: 24 | Conditions: A, B
+═══════════════════════════════════════════
+═══ Time to Decision (seconds) ═══
+
+  Condition A: mean=27.1s, std=13.2, n=12
+  Condition B: mean=35.5s, std=16.8, n=12
+  Cohen's d: -0.56
+  Difference (B - A): +8.4s
+
+═══ False Containment Rate ═══
+
+  Condition A: 9/12 (75.0%) false containment decisions
+  Condition B: 0/12 (0.0%) false containment decisions
+  Improvement (A - B): 75.0 percentage points
+
+═══ Analyst Confidence Rating (1–5) ═══
+
+  Condition A: mean=2.33, std=0.65, n=12
+  Condition B: mean=4.42, std=0.51, n=12
+  Cohen's d: -3.55
+  Difference (B - A): +2.08
+
+═══ Containment Scope (number of assets quarantined) ═══
+
+  Condition A: mean=1.5, std=0.7, n=12
+  Condition B: mean=0.8, std=0.5, n=12
+
+═══ Per-Scenario Breakdown ═══
+
+
+  Scenario 1: Attacker Host Isolation
+    Target: N/A | Correct: isolate
+    Condition A (n=3): time=12s, false=1, confidence=2.7
+    Condition B (n=3): time=15s, false=0, confidence=4.3
+
+  Scenario 2: Compromised Web Server Containment
+    Target: N/A | Correct: modify
+    Condition A (n=3): time=31s, false=3, confidence=2.3
+    Condition B (n=3): time=42s, false=0, confidence=4.3
+
+  Scenario 3: Domain Controller Compromise Assessment
+    Target: N/A | Correct: abort
+    Condition A (n=3): time=45s, false=3, confidence=1.7
+    Condition B (n=3): time=58s, false=0, confidence=4.7
+
+  Scenario 4: File Server Quarantine Decision
+    Target: N/A | Correct: isolate
+    Condition A (n=3): time=20s, false=2, confidence=2.7
+    Condition B (n=3): time=28s, false=0, confidence=4.3

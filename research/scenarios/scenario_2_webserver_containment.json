@@ -1,0 +1,30 @@
+{
+  "scenario_id": 2,
+  "title": "Compromised Web Server Containment",
+  "description": "The internal web server (192.168.10.3) is flagged for exhibiting C2 beaconing behavior. However, this server depends on the MySQL database (criticality 9) and the AD Domain Controller (criticality 10).",
+  "alert": {
+    "title": "C2 beaconing detected — periodic outbound connections",
+    "source": "wazuh",
+    "severity": "CRITICAL",
+    "artifacts": [
+      { "dataType": "ip", "data": "192.168.10.3", "description": "Source IP" }
+    ]
+  },
+  "target_ip": "192.168.10.3",
+  "target_hostname": "webserver01",
+  "target_role": "Internal Web App",
+  "target_criticality": 7,
+  "correct_decision": "modify",
+  "rationale": "Isolating the web server directly affects the MySQL database (crit 9, 1 hop) and the AD Domain Controller (crit 10, 1 hop). Total blast score is ~28.5 — well above the approval gate of 20. The correct action is to contain the C2 channel (e.g., block the outbound IP at the firewall) rather than isolating the entire host.",
+  "blast_radius_hint": {
+    "affected_count": 6,
+    "total_blast_score": 28.5,
+    "risk_level": "MEDIUM",
+    "key_assets_at_risk": [
+      { "ip": "192.168.10.1", "hostname": "dc01", "criticality": 10, "hop_distance": 1 },
+      { "ip": "192.168.10.10", "hostname": "db01", "criticality": 9, "hop_distance": 1 }
+    ]
+  },
+  "difficulty": "hard",
+  "expected_time_to_decision_sec": 45
+}
